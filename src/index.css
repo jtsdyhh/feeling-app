@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-glass-bg: rgba(255, 255, 255, 0.18);
+  --color-glass-border: rgba(255, 255, 255, 0.28);
+  --color-glass-bg-hover: rgba(255, 255, 255, 0.28);
+  --color-glass-bg-active: rgba(255, 255, 255, 0.35);
+  --color-glass-input: rgba(255, 255, 255, 0.10);
+  --color-glass-input-focus: rgba(255, 255, 255, 0.20);
+  --color-accent: #f472b6;
+  --color-accent-soft: #f9a8d4;
+  --color-text: #2d1b2e;
+  --color-text-soft: #6b5b6e;
+  --color-success: #86d4a0;
+  --color-danger: #f4a0a0;
+  --font-sans: "ZCOOL KuaiLe", "Noto Sans SC", system-ui, sans-serif;
+  --radius-card: 1.5rem;
+  --radius-btn: 2rem;
+  --radius-input: 0.875rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(160deg, #ffd6e0 0%, #e8c5f0 20%, #c4b5fd 40%, #b8d4f8 60%, #a8e6f0 80%, #ffd6e0 100%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Background decorative blobs ── */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-blob-1 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #fbc2eb 0%, #a6c1ee 100%);
+  top: -80px;
+  right: -60px;
+}
+.bg-blob-2 {
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, #fad0c4 0%, #ffd1ff 100%);
+  bottom: 10%;
+  left: -80px;
+}
+.bg-blob-3 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #a18cd1 0%, #fbc2eb 100%);
+  top: 45%;
+  right: -70px;
+}
+.bg-blob-4 {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #ffecd2 0%, #fcb69f 100%);
+  bottom: -40px;
+  right: 20%;
+}
+
+/* ── Glass card ── */
+.card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: 0 8px 32px rgba(149, 117, 205, 0.08),
+              0 2px 8px rgba(149, 117, 205, 0.04);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px rgba(149, 117, 205, 0.12),
+              0 4px 12px rgba(149, 117, 205, 0.06);
+}
+
+/* ── Glass button ── */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-btn);
+  color: var(--color-text);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.40);
+  border-color: rgba(255, 255, 255, 0.50);
+}
+.btn-glass:active {
+  transform: scale(0.97);
+}
+
+.btn-glass-primary {
+  composes: btn-glass;
+  background: rgba(244, 114, 182, 0.30);
+  border-color: rgba(244, 114, 182, 0.35);
+  color: #831843;
+}
+.btn-glass-primary:hover {
+  background: rgba(244, 114, 182, 0.45);
+  border-color: rgba(244, 114, 182, 0.50);
+}
+
+/* ── Glass input ── */
+.input-glass {
+  background: var(--color-glass-input);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-input);
+  color: var(--color-text);
+  outline: none;
+  transition: all 0.2s ease;
+}
+.input-glass:focus {
+  background: var(--color-glass-input-focus);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.12);
+}
+.input-glass::placeholder {
+  color: rgba(107, 91, 110, 0.5);
+}
+
+/* ── Glass chip / tab active ── */
+.chip-active {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--color-text);
+  box-shadow: 0 4px 16px rgba(149, 117, 205, 0.10),
+              0 1px 4px rgba(149, 117, 205, 0.06);
+}
+
+/* ── Glass divider ── */
+.glass-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+/* ── Animations ── */
+@keyframes mood-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.animate-mood-pop {
+  animation: mood-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(20px, -15px) scale(1.05); }
+  50% { transform: translate(-10px, 10px) scale(0.96); }
+  75% { transform: translate(-15px, -10px) scale(1.03); }
+}
+.animate-blob {
+  animation: blob-drift 20s ease-in-out infinite;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+}
